@@ -1,0 +1,18 @@
+ref	provider	title	version	locator	url	scope	verification	checked_local_date
+R01	Cellosaurus 团队	Cellosaurus FAQ	动态页面	Problematic cell line 与 ICLAC 分类	https://www.cellosaurus.org/faq	两套列表覆盖范围有差异。名称风险需核对具体注释。	公开说明	2026-12-25
+R02	CALIPHO / SIB	Cellosaurus 数据结构说明	历史仓库说明	Synonyms 及 structured comments	https://github.com/calipho-sib/cellosaurus	说明同义词、误拼和污染注释。仓库提示数据不再更新，不以此作最新快照。	开发者文档	2026-12-25
+R03	Cellosaurus	Resource Identification Initiative	动态页面	RRIDs use established community identifiers	https://www.cellosaurus.org/overview_rii.html	CVCL 指向 Cellosaurus，资源引用层可追踪。	官方说明	2026-12-25
+R04	Cellosaurus	MC-38	CVCL_B288	MC-38 词条和衍生株层级	https://www.cellosaurus.org/CVCL_B288	MC-38 主条目与衍生条目有别。	官方检索摘要。直接页面未能复取	2026-12-25
+R05	ICLAC	Register of Misidentified Cell Lines	v14 / 2026-02-15	Table 1, Table 2 说明	https://iclac.org/databases/cross-contaminations/	未发现真实库存与有真实库存的条目分开，登记并非单个批次证明。	官方登记页	2026-12-25
+R06	SciScore	Basic Release Notes	v1.1.1 / 2020-05-04	PDF p.1	https://www.sciscore.com/media/Release_Notes_v-1-1-1.pdf	识别问题细胞系、认证陈述、支原体陈述和 RRID 解析。	产品说明，历史版本	2026-12-25
+R07	Eckmann 等	Use as directed? A comparison of software tools intended to check rigor and transparency of published work	2026 / DOI 10.1371/journal.pone.0342225	Results, Contaminated cell lines，指向 S1 Text 表 23–25	https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0342225	PCLDetector 与 SciScore 比较任务为文献中的问题细胞系提及。	原始同任务对照研究	2026-12-25
+R08	Cellosaurus	CLASTR	网页 1.5.0	物种、Markers 与 Scoring	https://www.cellosaurus.org/str-search/	面向人、小鼠、犬的 STR 相似性检索界面。	官方工具页	2026-12-25
+R09	Wei 等	PubTator 3.0: an AI-powered literature resource for unlocking biomedical knowledge	2024 / PMC11223843	Methods 与 Data availability	https://pmc.ncbi.nlm.nih.gov/articles/PMC11223843/	可做实体检索和标准化，细胞系标准化含 TaggerOne。	原始论文	2026-12-25
+R10	Costa GGL 仓库	mc38id	f2fb1c7de45d84ea83b119f8d1c4c72268c9bc07	README.md 的 Status、What it reports、Tables of the paper	https://github.com/gustavolac/mc38id/blob/f2fb1c7de45d84ea83b119f8d1c4c72268c9bc07/README.md	测序文库层探索性类别及公开逐 run 表。类别临时命名。	本地原始快照 02_Data/raw/costa/README.md，SHA256 87092d6ef3f3c627b41d00f73e7a5c784dd0a8d68a153860bf7ae848797a2bd5，网页未复取	2026-12-25
+R11	jaredwilder 仓库	mc38-at-least-four-unrelated-tumors	1d55db64e3a87ba2815c89347e4dc136f21dd785	README.md 的 The result 和抽样说明	https://github.com/jaredwilder/mc38-at-least-four-unrelated-tumors/blob/1d55db64e3a87ba2815c89347e4dc136f21dd785/README.md	主分析按研究选择代表性 run，研究结论不能传播到同项目所有样本。	本地原始快照 02_Data/raw/wilder/README.md，SHA256 ad28d70887ee62236581e1313ddac222d8a39e1026928b2cdf3100f8caab5f98，网页未复取	2026-12-25
+R12	HuettelmaierLab 等	RNA-seq-derived sequence variations are excellent features for cell line identification	2025 / PMID 41542088	Abstract 及 topFracCCLE 软件链接	https://pubmed.ncbi.nlm.nih.gov/41542088/	RNA 测序特征分类、交叉污染检测是已有方向。	原始论文摘要	2026-12-25
+R13	Turku NLP	Cell line recognition and normalization system	2018 更新的资源说明	Cell line names dictionary 及 NERsuite	https://turkunlp.org/Cell-line-recognition/	词表结合机器学习识别细胞系并标准化，提供标注语料。	开发者说明	2026-12-25
+R14	GEO 标注方法作者	Context-aware LLM extraction and controlled-vocabulary normalization of GEO transcriptomic sample metadata	DOI 10.21203/rs.3.rs-10844781/v1	Abstract，Phases 1/1b/2	https://pubmed.ncbi.nlm.nih.gov/42922702/	从人类 GEO 元数据提取组织、条件、处理并结合上下文标准化至 MeSH 和 Cellosaurus。	原始研究摘要，v1 预印本	2026-12-25
+R15	NCBI	SRA Run Selector Help	动态页面	Search parameters、Facet selection	https://trace.ncbi.nlm.nih.gov/Traces/study1/?go=help	按 GSE、GSM、项目、实验等检索测序记录。	官方帮助	2026-12-25
+R16	NCBI	About GEO2R	动态页面	Define groups	https://www.ncbi.nlm.nih.gov/geo/info/geo2r.html	用户显式分配分组，顺序关系到比较方向。	官方帮助	2026-12-25
+R17	Cellosaurus	Ubigene MC-38 Cd38 KO	CVCL_E0XR	Hierarchy，Parent ID	https://www.cellosaurus.org/CVCL_E0XR	特定衍生株有单独 CVCL 编号，其亲本为 CVCL_B288。	官方记录检索摘要	2026-12-25

@@ -1,0 +1,46 @@
+[
+  {
+    "id": "culture",
+    "title": "GSE267071 · 培养条件",
+    "note": "22 列分数计数，检查细胞背景跨条件的一致性。",
+    "has_preview": true,
+    "options": {
+      "geo": "GSE267071",
+      "offline": true
+    }
+  },
+  {
+    "id": "study",
+    "title": "GSE195710 · 分层复算",
+    "note": "12 列 FPKM。缩写仅为候选，需选择情景或自行核对。",
+    "has_preview": true,
+    "options": {
+      "geo": "GSE195710",
+      "offline": true,
+      "paper": "configs/paper-resolved.json"
+    }
+  },
+  {
+    "id": "transfer",
+    "title": "GSE325667 · 新项目",
+    "note": "6 列 4T1 数据。只选原始计数列，登记组按标题核对。",
+    "has_preview": true,
+    "options": {
+      "matrix": "inputs/holdout/raw.txt.gz",
+      "metadata": "inputs/holdout/samples.tsv",
+      "unit": "counts",
+      "columns": "count.NC1_4T1,count.NC2_4T1,count.NC3_4T1,count.T1_4T1,count.T2_4T1,count.T3_4T1",
+      "provenance": "inputs/holdout/provenance.json"
+    }
+  },
+  {
+    "id": "genome",
+    "title": "小鼠 DNA · 遗传背景",
+    "note": "36 个小鼠基因组样本。与表达研究无样本对应关系。",
+    "has_preview": false,
+    "options": {
+      "genotypes": "inputs/genetics/mgp_v5.tsv",
+      "provenance": "inputs/genetics/source.json"
+    }
+  }
+]

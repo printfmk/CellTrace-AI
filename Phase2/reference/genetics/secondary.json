@@ -1,0 +1,10 @@
+{
+  "rationale": "公开索引曾经超时。按预先计划保留备选的独立 SNP 观测。若 MGP 随后可用，仍以 MGP 为主。",
+  "source": "https://raw.githubusercontent.com/rqtl/qtl2data/main/B6BTBR/",
+  "files": [
+    "b6btbr.json",
+    "b6btbr_pmap.csv",
+    "b6btbr_geno.csv"
+  ],
+  "design": "首个小鼠 F2 公开目录，下载分子代号、定位和基因型。禁止加载表型、名称映射和个例结论。直接按首列 ID 去重，按 SHA-256(ID) 排序保留前 36 个样本。按 map 只保留不重复、坐标已知的小鼠常染色体标志，采用亲本编码 0/1/2。未明确碱基及参考组装时不伪造 REF ALT，以 chrom:position 描述相对位点，不进行外部坐标匹配。只作样本对差异描述。"
+}

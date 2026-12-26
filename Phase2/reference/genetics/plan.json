@@ -1,0 +1,45 @@
+{
+  "purpose": "真实小鼠遗传观测技术验证。与目标实验无对应关系，不建立命名参考。设置顺序早于读取任何基因型。",
+  "candidates": [
+    {
+      "name": "Mouse Genomes Project v5 GRCm38 2015, European Nucleotide Archive / EMBL-EBI",
+      "url": "https://ftp.ebi.ac.uk/pub/databases/mousegenomes/REL-1505-SNPs_Indels/mgp.v5.merged.snps_all.dbSNP142.vcf.gz"
+    },
+    {
+      "name": "UCSC mm10 mirror of MGP v5",
+      "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/mouseStrains/mgpV5MergedSNPsAlldbSNP142.vcf.gz"
+    },
+    {
+      "name": "R/qtl2data first available non-simulated mouse F2 SNP genotype collection with physical map, fallback only"
+    }
+  ],
+  "fetch": "Download Tabix index and bounded BGZF byte ranges. Stop on ignored ranges, malformed data or resource limit. Use first accessible mirror. No screening by sample names or genotype results.",
+  "chromosome_order": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "start_bp": 10000001,
+  "end_bp": 11000000,
+  "bin_bp": 10000,
+  "per_range_limit": 20971520,
+  "total_limit": 335544320,
+  "inclusion": "Complete windows only. All sample columns. First coordinate per 10 kb bin with biallelic ACGT SNP, FILTER PASS or dot, at least 80% complete genotype calls (GT, sample FI=1 if available, depth>=8 if available). Keep monomorphic retained SNPs. Reject duplicate coordinates. Do not use genotype outcome to subsample.",
+  "minimum": "At least 3 complete autosomal windows; otherwise try second source. Report exact regions and any omissions. No re-choosing windows based on results."
+}

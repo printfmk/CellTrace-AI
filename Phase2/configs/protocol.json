@@ -1,0 +1,24 @@
+{
+  "version": "2.0.0",
+  "scope": "public mouse bulk RNA-seq, descriptive, no forced cell naming",
+  "development": [
+    "GSE267071",
+    "GSE195710"
+  ],
+  "prior_exposure": "Both studies discussed in phase 1. No blind generalization claim. No access to past answers in Phase A.",
+  "selection": {
+    "query": "\"Mus musculus\"[Organism] AND \"expression profiling by high throughput sequencing\"[DataSet Type] AND \"4T1\" AND \"GSE\"[Entry Type] AND (\"2025/10/01\"[PDAT] : \"2026/05/31\"[PDAT])",
+    "order": "Candidate discovery using NCBI GEO. Descending GSE number within returned hits, before opening matrices. If blocked, official GEO result pages via restricted site search in returned batches, unique descending numeric within frozen batch before numerical inspection. Widen by removing date then use B16F10 if no eligible candidate. No phenotype outcome filter.",
+    "include": "Mouse cancer cell line bulk RNA-seq 4-80 samples, official downloadable gene matrix, at least two declared conditions with at least 2 records each, no read overlap with old or two dev studies. Exclude single-cell/spatial, mixed host where no comparable cultures, unavailable metadata/units or unresolvable sample mapping. No labels from external classifications. If parser adapted move to development and test next locked candidate.",
+    "metrics": "Pipeline portability only. Not an accuracy benchmark."
+  },
+  "independence": "No independent cultures assumed without explicit unit metadata. No significance claims from sample pairs. Design factors reflect registration; no identity attribution from expression.",
+  "blind": "Fresh randomized anonymous IDs and column order, no access to raw paths or conditions. Separate process, SHA-256 seal before any design calculation; no network in compute.",
+  "hypotheses": [
+    "effect of recorded factor vs background/batch or misassignment",
+    "genetic heterogeneity vs incomplete coverage/assay noise",
+    "outlier vs technical duplicate, domination by recorded covariate"
+  ],
+  "stop": "No named identity from similarity. Hold when genotype overlap or assay quality insufficient. No ranking of papers. Stage B never implicit.",
+  "additional": "stats and genetics thresholds committed by separate modules before real computation."
+}

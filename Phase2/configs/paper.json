@@ -1,0 +1,17 @@
+{
+  "doi": "10.1038/s41590-024-02068-5",
+  "url": "https://www.nature.com/articles/s41590-024-02068-5",
+  "locations": [
+    "Abstract",
+    "Fig. 2 title",
+    "Data availability, MC38 RNA-seq statement"
+  ],
+  "series": "GSE195710",
+  "question": "作者报告 HCAR1 信号激活伴随 CCL2、CCL7 表达诱导。检验各登记干预组内乳酸相对 PBS 的转录本变化，并考察两组响应是否同向。",
+  "predefined": [
+    "Ccl2",
+    "Ccl7"
+  ],
+  "contrasts": "sgControl vs sgHcar1 within each condition and lactate vs PBS within each intervention",
+  "boundary": "数据声明确认项目。具体图版、蛋白分泌、细胞募集、转录差异因果和样本身份不由此确认。无目标基因或映射不唯一则弃判。"
+}

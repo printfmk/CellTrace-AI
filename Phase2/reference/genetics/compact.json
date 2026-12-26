@@ -1,0 +1,11 @@
+{
+  "reason": "2026-12-25 T12:52 UTC. EBI tbi transfer timed out at 287750 / 2508776 bytes after 45s, then 767750 / 2508776 after 80s. UCSC tbi timed out at 871894 / 2508733 after 80s. Public R/qtl2 B6BTBR control JSON connection reset. No requested windows examined. Use compact plan for bandwidth, not selected by outcomes.",
+  "amendment": "Same 19 autosomes, sample columns and variant QC. Instead of 1 Mb regions, take all eligible SNPs within one complete 16 kb Tabix bin that contains original start. This is a linked window demonstration; estimates are not genome-wide. Try EBI first, and mirror only if <3 windows. Download in separate 128 KiB chunks. Keep windows whose indexed bytes are present in full. If bandwidth prevents even the compact panel, analyze earlier public VCF header fragment under unchanged rules, reporting insufficiency.",
+  "start_bp": 9994241,
+  "end_bp": 10010624,
+  "bin_bp": 1,
+  "per_range_limit": 1048576,
+  "total_limit": 33554432,
+  "ebi_index_bytes": 2508776,
+  "ucsc_index_bytes": 2508733
+}

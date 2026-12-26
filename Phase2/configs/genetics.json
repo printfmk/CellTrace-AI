@@ -1,0 +1,23 @@
+{
+  "schema": "mouse-pairwise-exploratory-v1",
+  "depth_min": 8,
+  "homozygous_minor_max": 0.1,
+  "heterozygous_minor_min": 0.3,
+  "strict_depth_min": 12,
+  "strict_homozygous_minor_max": 0.05,
+  "strict_heterozygous_minor_min": 0.35,
+  "min_shared": 100,
+  "min_strict_shared": 50,
+  "min_overlap": 0.2,
+  "min_autosomes": 3,
+  "max_autosome_fraction": 0.5,
+  "min_shared_polymorphic": 20,
+  "max_stability_delta": 0.05,
+  "close_concordance_min": 0.98,
+  "divergent_concordance_max": 0.9,
+  "min_opposite_homozygotes": 10,
+  "strict_cohort_call_fraction": 0.9,
+  "max_variants": 100000,
+  "max_samples": 128,
+  "max_cells": 3000000
+}

@@ -1,0 +1,20 @@
+{
+  "method": "RNA read prefix quality probe of mitochondrial SNVs, mouse only",
+  "schema": 1,
+  "source": "https://hgdownload.soe.ucsc.edu/goldenPath/mm10/chromosomes/chrM.fa.gz",
+  "genome": "UCSC mm10 / GRCm38 chrM only",
+  "design": "R1 fixed first 4194304 compressed bytes per library; require full identical byte budget. Exclude failed ranges. No response-based selection. 4 concurrent requests maximum. Never compare unequal prefixes as coverage-matched.",
+  "limits": "Technical feasibility of observations only. Not strain identification. No nuclear uniqueness: possible NUMTs, RNA editing, PCR copies, alignment/allelic bias, tissue mixtures; a single organelle cannot support a background decision.",
+  "min_q": 30,
+  "min_depth": 8,
+  "strict_depth": 12,
+  "min_starts": 3,
+  "min_support": 3,
+  "min_fraction": 0.2,
+  "trim": 8,
+  "seed": 21,
+  "max_mismatches": 2,
+  "min_mapping_fraction": 0.9,
+  "filter": "Only high quality, unique unambiguous orientation/placement on chrM, no gaps, duplicates collapsed by read start and direction. Count recurrent alternate support >=3 distinct starts and >=20% at depth >=8. Report shared callable bases and missingness explicitly. With zero informative loci or only chrM always abstain for genetic background. Repeat at depth 12.",
+  "prefix_bytes": 4194304
+}

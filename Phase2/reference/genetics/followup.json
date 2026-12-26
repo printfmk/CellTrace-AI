@@ -1,0 +1,10 @@
+{
+  "nature": "Post-hoc sensitivity only, after primary estimate was frozen. Same source and sequencing records throughout. No recalibration.",
+  "reason": "MGP v5 is not a same-species cell line cohort. Document a check omitting the panel's explicitly recorded Mus spretus strain.",
+  "exclude": [
+    "SPRET_EiJ"
+  ],
+  "evidence": "https://www.jax.org/news-and-insights/2011/september/the-genetic-sequence-variations-of-17-common-laboratory-mouse-strains-revea",
+  "allele_counts": "Separate technical view on all 36 retained columns and 5,632 SNPs using per-sample DP4, REF=fwd+rev, ALT=fwd+rev. Only when FI is 1 and DP4 has four nonnegative values. Do not infer missing DP4 from GT. Same genotype settings. Same VCF data, DNA only, not a validation of RNA coverage.",
+  "rule": "Compare pairwise outputs after matching sample names. Report number retaining same status, no relabeling and no retuning."
+}

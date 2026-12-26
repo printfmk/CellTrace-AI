@@ -1,0 +1,23 @@
+{
+  "version": "expression-1.0",
+  "minimum_samples": 2,
+  "minimum_features": 3,
+  "minimum_fraction": 0.2,
+  "counts_cpm_floor": 1.0,
+  "continuous_floor": 0.1,
+  "pseudocount": 1.0,
+  "possible_log_max": 50.0,
+  "possible_log_q99": 20.0,
+  "alternative_variance_fraction": 0.5,
+  "neighbors": 3,
+  "minimum_screen_samples": 6,
+  "screen_mad_z": 3.5,
+  "mad_scale": 1.4826,
+  "epsilon": 1e-12,
+  "top_genes": 10,
+  "max_pcs": 10,
+  "primary": "pearson",
+  "alternative": "spearman",
+  "linkage": "average",
+  "inference": "descriptive_only"
+}

@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>CellTrace AI · 本机工作台</title>
+<style>
+:root{--ink:#162f39;--muted:#536a73;--line:#d9e4e6;--accent:#006d64;--wash:#e7f5f1;--amber:#8b5007;--focus:#306dc3}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f8f9;color:var(--ink);font:16px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+a{color:var(--accent);text-underline-offset:4px}
+button,input,select{font:inherit;color:inherit;max-width:100%;min-width:0}
+button,select,input[type=checkbox],input[type=file]{cursor:pointer}
+button,.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;background:white;color:var(--ink);border:1px solid #c6d6da;border-radius:8px;padding:9px 16px;font-weight:600;min-height:44px;line-height:1.5}
+button:hover,.button:hover{color:var(--accent);background:#f1faf8;border-color:var(--accent)}
+button.primary,.primary.button{background:var(--accent);color:white;border-color:var(--accent)}
+button.primary:hover,.primary.button:hover{background:#00544e}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+button:disabled{cursor:progress;opacity:.6}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+input:not([type=checkbox]),select{display:block;width:100%;background:#fff;border:1px solid #bfced2;border-radius:7px;padding:9px 12px;min-height:44px}
+input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px;flex:none;margin:3px 0}
+input[type=file]::file-selector-button{background:var(--wash);font:inherit;color:var(--accent);font-weight:600;border:0;border-radius:5px;padding:4px 12px;margin-right:12px;cursor:pointer}
+input::placeholder{color:#71848b}
+label:not(.consent){display:block;font-weight:600;margin:18px 0 6px}
+.consent{display:flex;align-items:flex-start;gap:10px;margin-top:14px}
+.wrap{width:min(1180px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.bar,.brand,nav,.actions,.split,.steps{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.bar,.split{justify-content:space-between}
+.bar{min-height:72px}
+.brand{font-size:22px;font-weight:700;letter-spacing:-.7px;gap:9px}
+.brand span{color:var(--accent)}
+nav{gap:24px}
+nav a,nav strong{font-size:14px;text-decoration:none;padding:8px 0}
+nav a{color:var(--muted)}
+nav a:hover{text-decoration:underline}
+nav strong{color:var(--accent);box-shadow:inset 0 -2px}
+.intro{margin:36px 0 26px;gap:22px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,3vw,34px);line-height:1.35;letter-spacing:-.7px;margin-bottom:6px}
+h2{font-size:20px;line-height:1.5}
+h3{font-size:15px;line-height:1.5}
+p,.sub,small{color:var(--muted)}
+small,.sub{font-size:13px;font-weight:400}
+.steps{list-style:none;padding:0;margin:0;color:var(--muted);font-size:14px;gap:0}
+.steps li{display:flex;align-items:center;gap:7px}
+.steps li+li:before{content:"";width:32px;height:1px;background:#c6d4d8;margin:0 5px 0 12px}
+.steps b{display:grid;place-items:center;font:600 13px/1 "Segoe UI",sans-serif;border:1px solid #c8d6da;width:26px;height:26px;border-radius:50%}
+.steps [aria-current]{color:var(--accent);font-weight:600}
+.steps [aria-current] b{background:var(--accent);color:white;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:24px;align-items:start}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:26px;min-width:0;box-shadow:0 2px 4px #17373b04}
+.panel+.panel{margin-top:18px}
+.tag{background:var(--wash);color:var(--accent);font-size:13px;border-radius:5px;padding:3px 9px;font-weight:600}
+.switch{display:flex;background:#eef3f4;border-radius:9px;padding:4px;margin:20px 0}
+.switch button{border-color:transparent;flex:1;background:transparent;color:var(--muted);min-height:40px;padding:6px}
+.switch [aria-pressed=true]{color:var(--accent);background:white;box-shadow:0 1px 5px #1637381a}
+.field+.field{margin-top:12px}
+.field small{display:block;margin-top:4px}
+.info{background:#f3f8f8;border-radius:8px;padding:13px 15px;color:#435f67;font-size:14px}
+.warning{background:#fff6e6;color:var(--amber)}
+#geoDecision{margin-top:16px;overflow-wrap:anywhere}
+#geoDecision p{margin:.5em 0}
+#geoDecision button{margin:6px 8px 2px 0;white-space:normal;text-align:left}
+details{margin-top:16px}
+summary{cursor:pointer;color:var(--accent);font-weight:600;padding:4px 0}
+.actions{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.actions .primary{margin-left:auto}
+.example{border:none;border-top:1px solid var(--line);padding:14px 0;width:100%;text-align:left;justify-content:space-between;border-radius:0;font-weight:600}
+.example small{display:block;margin-top:3px}
+.example:hover{background:white}
+
+#examples p{margin:5px 0 14px;font-size:14px}
+#examples{padding-bottom:10px}
+.guide{background:#eaf4f2;border-color:#d3e5e3;box-shadow:none}
+.guide h2{font-size:18px;color:#12544d}
+.guide p{margin-top:10px;font-size:14px;color:#365956}
+.metrics{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:15px 0}
+.metrics span{background:#eef4f6;color:#385560;padding:4px 10px;border-radius:6px;font-size:14px}
+.metrics span.warn{background:#fff6e6;color:var(--amber)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto;background:#f6f9fa;padding:12px;font-size:13px}
+.scroll{max-height:57vh;overflow:auto;margin:16px 0 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;text-align:left}
+th,td{padding:10px;border-bottom:1px solid var(--line);background:white;vertical-align:top}
+thead th{position:sticky;top:0;background:#eef4f6;font-weight:600;z-index:2;white-space:nowrap}
+th:first-child{position:sticky;left:0;min-width:158px;max-width:210px;z-index:1;border-right:1px solid var(--line)}
+thead th:first-child{z-index:3}
+tbody th small{display:block}
+td details{margin:0;min-width:145px}
+td p{font-size:13px;white-space:pre-wrap}
+td input[type=text],td select{min-width:100px;padding:6px 7px;min-height:38px}
+td select{min-width:108px}
+td .edited{border-color:var(--accent)!important;background:var(--wash)!important}
+.findings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:22px 0}
+.findings div{border-top:3px solid var(--accent);padding-top:12px}
+.findings div:last-child{border-color:#c88b37}
+.findings p{margin-top:8px;white-space:pre-wrap;color:#324c56}
+iframe{display:block;width:100%;height:78vh;border:1px solid var(--line);border-radius:10px;margin-top:20px;background:white}
+#error,#progress{margin-bottom:18px;white-space:pre-wrap}
+#error{padding:16px;border:1px solid #efcebd;background:#fff3ed;border-radius:9px;color:#8f351b}
+#progress:not(:empty):before{content:"";display:inline-block;width:13px;height:13px;margin-right:9px;border-radius:50%;border:2px solid #bad8d5;border-top-color:var(--accent);animation:spin .9s linear infinite;vertical-align:middle}
+#progress:empty{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#progress:not(:empty):before{animation:none}}
+footer{padding:24px 0 36px}
+@media(max-width:860px){.grid,.findings{grid-template-columns:1fr}.intro{margin:24px 0 20px}.grid{gap:18px}.findings{gap:14px}}
+@media(max-width:610px){.bar{padding:12px 0;gap:7px}.brand{font-size:20px}nav{gap:14px}nav a,nav strong{font-size:13px}.panel{padding:17px}.steps{font-size:13px}.steps li+li:before{width:12px;margin:0 0 0 7px}.actions .primary{width:100%}th:first-child{min-width:112px;max-width:130px}.intro p{font-size:14px}.intro{gap:14px}.steps b{height:23px;width:23px}.switch{margin:16px 0}}
+dialog{width:min(430px,92vw);color:var(--ink);border-radius:16px;border:1px solid var(--line);padding:24px}dialog::backdrop{background:#12333b77}
+dialog p{margin-top:12px}dialog img:not([hidden]){display:block;image-rendering:pixelated;margin:12px auto}dialog .actions{justify-content:flex-start;margin:16px 0 6px}
+#share{color:var(--accent);font-size:14px}#examples small,.field small,.field label,form small{font-size:14px}
+#geoDecision small{display:block}#geoDecision button{line-height:1.5}#public details{margin-top:20px}
+#library{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 2px}#library button{min-height:34px;font-size:14px;font-weight:500;padding:5px 10px}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#436474 50%),linear-gradient(135deg,#436474 50%,transparent 50%);background-repeat:no-repeat;background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px;padding-right:30px}
+#copied{min-height:22px;display:block}#exampleList button:first-child{border-color:#84bcb4;background:#f1faf8}
+@media(max-width:540px){nav strong{display:none}.brand svg{height:30px;width:30px}.intro p{font-size:1rem}.bar nav{gap:5px}.actions a,.actions button{font-size:14px}#unit{font-size:14px}}
+#recordLink:not([hidden]){display:inline-block;font-size:14px;margin-top:12px}
+#geoDecision{overflow-wrap:anywhere}#geoDecision button{display:block;font-size:14px;text-align:left;max-width:100%;white-space:normal;overflow-wrap:anywhere;margin-top:8px}
+nav a{font-weight:600;color:#126b62}nav a:hover{color:#004f4a}.brand:after{content:"本机版 2.1.2";background:#e7f5f1;color:#006d64;border-radius:6px;padding:3px 8px;font-size:12px;font-weight:600}
+@media(max-width:680px){.bar{align-items:flex-start;flex-wrap:wrap;padding:12px 0}nav{flex-wrap:wrap}.bar nav a{margin-right:12px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+        <rect width="36" height="36" rx="10" fill="#006d64"/>
+        <path d="M25 10 11 16l8 10" fill="none" stroke="#a2e8dc" stroke-width="2"/>
+        <g fill="white"><circle cx="25" cy="10" r="3.6"/><circle cx="11" cy="16" r="4.6"/></g>
+        <circle cx="19" cy="26" r="3.7" fill="#f9ca81"/>
+      </svg>
+      <div>CellTrace <span>AI</span></div>
+    </div>
+    <nav aria-label="本机工作台"><strong>GEO 分析</strong>
+      <a href="@@DESKTOP@@" target="_blank" rel="noopener">桌面计算 ↗</a>
+      <a href="@@PAPERS@@" target="_blank" rel="noopener">文献核查 ↗</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="split intro">
+    <div><h1 id="title" tabindex="-1">独立分析</h1>
+      <p id="subtitle">检查样本关系和实验分组。所有计算在当前浏览器中完成。</p></div>
+    <ol class="steps" aria-label="分析进度">
+      <li aria-current="step"><b>1</b>选择数据</li><li><b>2</b>核对样本</li><li><b>3</b>查看报告</li>
+    </ol>
+  </div>
+  <div id="error" role="alert" tabindex="-1" hidden></div>
+  <div id="progress" class="info" role="status" tabindex="-1"></div>
+  <fieldset id="workspace">
+    <section id="start" class="grid" aria-label="数据输入">
+      <form class="panel" id="upload" autocomplete="off">
+        <div class="split"><h2>数据来源</h2><span class="tag" id="network">浏览器内计算</span></div>
+        <div class="switch" role="group" aria-label="数据来源">
+          <button type="button" id="localTab" aria-pressed="true" aria-controls="local">本地文件</button>
+          <button type="button" id="geoTab" aria-pressed="false" aria-controls="public">GEO 编号</button>
+        </div>
+        <div id="local">
+          <small>文件只在当前浏览器内读取，不上传。每个文件限 25 MiB，最多 96 个样本。</small>
+          <div class="field"><label for="matrix">表达矩阵</label>
+            <input type="file" id="matrix" accept=".csv,.tsv,.txt,.tab,.gz,.xlsx">
+            <small>第一列为特征 ID，其余列为样本。支持 CSV、TSV、gzip 和包含明确 logCPM 样本区块的单表 XLSX。</small></div>
+          <div class="field"><label for="metadata">样本表 <span class="sub">选填</span></label>
+            <input type="file" id="metadata" accept=".csv,.tsv,.txt,.tab,.gz">
+            <small>用 sample 列对应矩阵中的样本名。可附 group、condition、batch、unit。</small></div>
+          <div class="field"><label for="genotypes">遗传观测表 <span class="sub">可单独分析</span></label>
+            <input type="file" id="genotypes" accept=".csv,.tsv,.txt,.tab,.gz">
+            <small>首列为 variant，至少两列样本。剂量填 0、1、2，缺失填 NA。联合分析时样本名须与表达矩阵一致。</small></div>
+        </div>
+        <div id="public" hidden>
+          <label for="geo">GEO 系列编号</label>
+          <input id="geo" type="text" placeholder="例如 GSE60450，或粘贴 GEO 项目链接" spellcheck="false" maxlength="360">
+          <label for="geoSource">获取方式</label>
+          <select id="geoSource">
+            <option value="auto">优先内置，未收录时查询 GEO</option>
+            <option value="author">从 GEO 获取作者表达矩阵</option>
+            <option value="counts">从 NCBI 获取重算的原始计数</option>
+            <option value="builtin">仅查内置项目</option>
+          </select>
+          <small>联网只查询公开编号和官方文件名。表达文件上限 25 MiB，最多 96 个样本。本地导入的文件始终留在浏览器。</small>
+          <details><summary>内置项目与支持范围</summary>
+            <div id="library"></div>
+            <small>11 个项目提供数据，另 3 个展示停止原因。联网入口适用于单物种、单平台的 bulk RNA-seq。多份候选需自行选定。NCBI 重算数据覆盖部分人和小鼠项目，可能与作者定量不同。</small>
+          </details>
+          <a id="recordLink" target="_blank" rel="noopener noreferrer" hidden>查看 GEO 官方记录 ↗</a>
+          <section id="geoDecision" class="info warning" hidden aria-live="polite" tabindex="-1"></section>
+        </div>
+        <div id="settings">
+          <label for="unit">表达量单位</label>
+          <select id="unit">
+            <option value="auto">自动判断（同一批样本有多种单位时优先 counts）</option>
+            <option value="counts">原始计数 · counts</option>
+            <option value="fpkm">FPKM</option><option value="tpm">TPM</option>
+            <option value="rpm">RPM · 每百万读段</option>
+            <option value="log">已取对数</option><option value="unknown">未知</option>
+          </select>
+          <details><summary>指定样本列</summary>
+            <label for="columns">样本列名 <span class="sub">选填，用英文逗号分隔</span></label>
+            <input id="columns" type="text" placeholder="留空时自动识别">
+          </details>
+        </div>
+        <div class="actions"><button type="reset">清空</button><button class="primary" id="next" type="submit">核对样本</button></div>
+      </form>
+      <aside>
+        <section class="panel" id="examples" hidden>
+          <h2>公开示例</h2><p>点击示例即可加载公开数据。计算组件和示例均随包提供，支持断网使用。</p>
+          <div id="exampleList"></div>
+        </section>
+        <section class="panel guide">
+          <h2>结果能说明什么？</h2>
+          <p>先隐藏样本名和分组，计算样本之间的关系。固定计算结果后，再结合实验记录，检查哪些条件可以比较。</p>
+          <p>缺少样本表也能分析表达结构。仅凭表达差异无法确认细胞系身份。遗传位点不足时，报告会说明为什么无法判断。</p>
+          <p>本页在浏览器内计算。较大矩阵和分物种分析可打开顶部“桌面计算”。PDF、文章与证据检索请打开“文献核查”。关闭或刷新页面会清空本次结果，请及时下载。</p>
+        </section>
+      </aside>
+    </section>
+    <section class="panel" id="review" hidden>
+      <div class="split"><h2>样本与实验设计</h2><button id="back">返回数据输入</button></div>
+      <div class="metrics" id="metrics"></div>
+      <div class="info" id="scaleNote" hidden></div>
+      <p>检查样本名和登记记录。只在有依据时修订分组或匹配状态。实验单位指独立培养或取样的编号，未知可留空。</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="样本核对表，可横向滚动">
+        <table aria-label="可编辑的实验设计">
+          <thead><tr><th scope="col">矩阵样本</th><th scope="col">匹配状态</th><th scope="col">分组</th><th scope="col">处理条件</th><th scope="col">批次</th><th scope="col">实验单位</th><th scope="col">来源与原因</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="info warning" id="candidate" hidden>
+        <label class="consent"><input type="checkbox" id="accept" autocomplete="off"><span id="acceptLabel"></span></label>
+        <p>仅用于情景分析。未勾选时保留歧义。手动修改的字段优先于候选值。</p>
+      </div>
+      <details id="excludedSection"><summary id="excludedLabel"></summary><pre id="excluded"></pre></details>
+      <details><summary>矩阵质控明细</summary><pre id="qc"></pre></details>
+      <div class="actions"><button id="restore">还原修订</button><small id="editCount" role="status"></small>
+        <button class="primary" id="run">开始独立分析</button></div>
+    </section>
+    <section id="result" hidden>
+      <div class="panel">
+        <div class="split"><h2>本次分析</h2><span class="tag" id="stage">阶段 A · 独立结果</span></div>
+        <div class="findings">
+          <div><h3>发现了什么</h3><p id="summary"></p></div>
+          <div><h3>依据是什么</h3><p id="evidence"></p></div>
+          <div><h3>还不能确定什么</h3><p id="limit"></p></div>
+        </div>
+        <small id="runId"></small>
+        <p class="sub">结果包包含本次使用的输入、计算模块和明细。分享前请检查样本隐私。链接仅在本页打开期间有效。</p>
+        <div class="actions">
+          <button id="again">重新选择数据</button><button id="revise">修订后重算</button>
+          <a id="svg" href="#" download>下载 PCA 图</a><a id="json" href="#" target="_blank" rel="noopener">结果 JSON</a>
+          <a class="button" id="report" href="#" target="_blank" rel="noopener">新窗口查看报告</a>
+          <a class="button primary" id="zip" href="#" download>下载结果 ZIP</a>
+        </div>
+      </div>
+      <iframe id="frame" title="独立分析详细报告" sandbox="allow-same-origin allow-downloads"></iframe>
+    </section>
+  </fieldset>
+  <noscript>请启用 JavaScript，在本页读取数据并运行分析。</noscript>
+</main>
+<footer class="wrap"><small>CellTrace AI · v2.1.2 · 本机公开版　|　bulk RNA-seq 与遗传观测　·　<a href="licenses.txt" target="_blank" rel="noopener">开源组件</a></small></footer>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const set = (id,value) => { $(id).textContent = value };
+const add = (parent,tag,value) => {
+  const el = document.createElement(tag);
+  if(value != null) el.textContent = value;
+  parent.append(el);
+  return el;
+};
+let geoMode = false, request = null, preview = null, origin = '', fields = [];
+const labels = {matched:'已匹配',ambiguous:'有歧义',unmatched:'未匹配'};
+function page(n) {
+  ['start','review','result'].forEach((key,i) => { $(key).hidden = i!==n });
+  document.querySelectorAll('.steps li').forEach((li,i) => {
+    if(i===n) li.setAttribute('aria-current','step');
+    else li.removeAttribute('aria-current');
+  });
+  $('error').hidden = true;
+  set('title',['独立分析','核对样本','独立分析报告'][n]);
+  set('subtitle',n ? origin : '检查样本关系和实验分组。所有计算在当前浏览器中完成。');
+  window.scrollTo(0,0);
+  $('title').focus({preventScroll:true});
+}
+function reset() {
+  dispose();
+  $('geoDecision').hidden = true;
+  preview = request = null;
+  fields = [];
+  $('accept').checked = false;
+  $('frame').removeAttribute('src');
+  $('rows').replaceChildren();
+  updateForm();
+  page(0);
+}
+function updateForm() {
+  const onlyGenetic = !geoMode && !$('matrix').files.length && !!$('genotypes').files.length;
+  $('settings').hidden = onlyGenetic;
+  set('next',onlyGenetic ? '分析遗传观测' : '核对样本');
+  set('network',geoMode?'GEO 导入 · 浏览器计算':'浏览器内计算');
+}
+function mode(geo) {
+  $('geoDecision').hidden = true;
+  geoMode = geo;
+  $('local').hidden = geo;
+  $('public').hidden = !geo;
+  $('localTab').setAttribute('aria-pressed',String(!geo));
+  $('geoTab').setAttribute('aria-pressed',String(geo));
+  $('geoSource').value='auto';updateLink();
+  $('error').hidden = true;
+  updateForm();
+}
+$('localTab').onclick = () => mode(false);
+$('geoTab').onclick = () => mode(true);
+function readId(text){
+  let v=text.trim();
+  if(/^https:\/\//i.test(v)){
+    try{
+      const url=new URL(v);
+      if(url.origin!=='https://www.ncbi.nlm.nih.gov'||url.pathname!=='/geo/query/acc.cgi'||url.searchParams.getAll('acc').length!==1)return '';
+      v=url.searchParams.get('acc');
+    }catch{return ''}
+  }
+  return /^GSE[1-9][0-9]{0,8}$/i.test(v)?v.toUpperCase():'';
+}
+function updateLink(){
+  const id=readId($('geo').value);
+  $('recordLink').hidden=!id;
+  if(id)$('recordLink').href='https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc='+id;
+}
+$('geo').oninput = $('geoSource').onchange = () => { $('geoDecision').hidden = $('error').hidden = true;updateLink() };
+$('upload').onchange = updateForm;
+$('upload').onreset = () => queueMicrotask(() => mode(geoMode));
+$('accept').checked = false;
+$('back').onclick = $('again').onclick = reset;
+$('revise').onclick = () => page(1);
+const encode = file => new Promise((resolve,reject) => {
+  const reader = new FileReader();
+  reader.onerror = () => reject(new Error('无法读取文件 '+file.name));
+  reader.onload = () => resolve({name:file.name,data:reader.result.split(',')[1]});
+  reader.readAsDataURL(file);
+});
+async function perform(message,action) {
+  if($('workspace').disabled) return;
+  $('workspace').disabled = true;
+  $('error').hidden = true;
+  set('progress',message);
+  $('progress').focus();
+  try { await action() }
+  catch(e) {
+    set('error',e.message || '请求失败，请刷新页面后重试。');
+    $('error').hidden = false;
+    $('error').focus();
+  } finally {
+    $('workspace').disabled = false;
+    set('progress','');
+  }
+}
+let engine=null, generated=[];
+function clearDownloads(){
+  $('frame').removeAttribute('src');
+  for(const id of ['report','svg','zip','json'])$(id).removeAttribute('href');
+  generated.forEach(url=>URL.revokeObjectURL(url));
+  generated=[];
+}
+function dispose(){
+  if(engine)engine.terminate();
+  engine=null;
+  clearDownloads();
+}
+function urlFor(blob){
+  const u=URL.createObjectURL(blob);
+  generated.push(u);return u;
+}
+function publishHere(message){
+  clearDownloads();
+  const {files,html,result}=message;
+  const doc=new DOMParser().parseFromString(html,'text/html');
+  const urls=Object.fromEntries(Object.entries(files).map(([k,f])=>[k,urlFor(f)]));
+  for(const link of doc.querySelectorAll('a[href]')){
+    const path=link.getAttribute('href');
+    if(path.startsWith('#')) continue;
+    if(!urls[path]){link.removeAttribute('href');continue}
+    link.href=urls[path];link.download=path.split('/').pop();
+  }
+  const safety=doc.createElement('meta');
+  safety.httpEquiv='Content-Security-Policy';
+  safety.content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'";
+  doc.head.prepend(safety);
+  urls.report=urlFor(new Blob(['<!doctype html>'+doc.documentElement.outerHTML],{type:'text/html;charset=utf-8'}));
+  for(const id of ['json','report','zip','svg']){
+    $(id).hidden=!urls[id];
+    if(urls[id]){$(id).href=urls[id];if(id!=='report')$(id).download='CellTrace_'+result.id+'.'+id}
+  }
+}
+let catalog;
+async function post(path,body){
+  const id=body.example||body.geo;
+  const payload={...body,preview:path==='/preview'};
+  if(id){
+    const source=body.example?'builtin':body.method;
+    if(source==='auto'||source==='builtin'){
+      if(!catalog){
+        const response=await fetch('catalog.json');
+        if(!response.ok)throw Error('内置目录加载失败，可切换到从 GEO 获取。');
+        catalog=await response.json();
+      }
+      const plan=catalog.decisions[id];
+      if(plan&&!(plan.code==='choose_species'&&plan.species_choices.includes(body.organism)))return {decision:plan};
+      const item=catalog.data[id+(body.organism?'-'+body.organism:'')];
+      if(item)payload.snapshot=item;
+      else if(source==='builtin')throw Error(id+' 未内置，请切换到从 GEO 获取作者表达矩阵。');
+    }
+    if(!payload.snapshot){
+      payload.remote=source==='counts'?'counts':'author';
+      payload.offline=false;
+    }
+  }
+  if(!engine)engine=new Worker('compute.js');
+  return new Promise((resolve,reject)=>{
+    const stop=()=>{engine?.terminate();engine=null};
+    engine.onerror=()=>{stop();reject(Error('计算引擎未能启动，请刷新页面并使用新版桌面浏览器。'))};
+    engine.onmessage=({data})=>{
+      if(data.progress){set('progress',data.progress);return}
+      if(data.error){stop();reject(Error(data.error));return}
+      try{if(data.files)publishHere(data);resolve(data.result)}
+      catch(err){reject(err)}
+    };
+    engine.postMessage(payload);
+  });
+}
+
+
+function showRegistry(box,plan) {
+  const info=plan.registry;
+  if(!info?.records?.length)return;
+  const rows=info.records;
+  if(plan.title)add(box,'p',plan.title);
+  const counts=new Map();
+  for(const r of rows)if(r.condition)counts.set(r.condition,(counts.get(r.condition)||0)+1);
+  if(counts.size&&counts.size<=12){
+    add(box,'strong','GEO 登记的处理条件');
+    for(const [label,n] of counts)add(box,'small',label+' · '+n+' 条记录');
+  }
+  add(box,'p','已核对 '+rows.length+' 条 GSM 登记。记录数不代表独立生物重复数。此处没有计算表达差异或 PCA。');
+  const detail=add(box,'details');
+  add(detail,'summary','查看样本与登记条件');
+  for(const r of rows)add(detail,'p',[r.accession,r.title,r.condition].filter(Boolean).join(' · '));
+  const safe=v=>{
+    const clean=String(v??'').replace(/[\x00-\x1f\x7f]/g,' ').trim();
+    return /^[=+@-]/.test(clean)?"'"+clean:clean;
+  };
+  const keys=['sample','accession','title','condition','organism','platform','assay'];
+  if(rows.some(r=>r.track_file))keys.push('track_file');
+  const lines=[keys.join('\t'),...rows.map(r=>keys.map(k=>safe(r[k])).join('\t'))];
+  const save=add(box,'a','下载样本表（TSV）');
+  save.download=plan.accession+'_samples.tsv';
+  save.href=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\r\n')+'\r\n'],{type:'text/tab-separated-values;charset=utf-8'}));
+  save.dataset.registryDownload='1';
+  for(const [text,href] of [['GEO 样本登记',info.sources[1]?.url],['附件清单',info.listing?.url]]){
+    if(!href)continue;
+    const u=new URL(href);
+    if(!['https://www.ncbi.nlm.nih.gov','https://ftp.ncbi.nlm.nih.gov'].includes(u.origin))continue;
+    const a=add(box,'a',text+' ↗');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';a.style.marginLeft='1em';
+  }
+}
+
+function showDecision(plan) {
+  const box=$('geoDecision');
+  for(const a of box.querySelectorAll('[data-registry-download]'))URL.revokeObjectURL(a.href);
+  box.replaceChildren();
+  add(box,'strong',plan.accession+' · 已暂停分析');
+  add(box,'p',plan.reason);
+  add(box,'p',[plan.samples+' 条 GSM 记录',plan.platforms.length+' 个平台',...plan.organisms,
+    ...Object.entries(plan.assays).map(([key,n])=>key+' × '+n),plan.pdx?'PDX':''].filter(Boolean).join(' · '));
+  if(plan.size_note) add(box,'p',plan.size_note);
+  const roles={excluded:'排除',differential:'差异结果',archive:'归档',candidate:'候选',annotation:'注释'};
+  for(const f of plan.files.slice(0,12)) add(box,'small',(roles[f.role]||'附件')+' · '+f.name);
+  showRegistry(box,plan);
+  if(plan.allowChoice){
+    for(const item of plan.eligible){
+      const btn=add(box,'button','使用 '+item.name+' · '+(item.unit==='unknown'?'单位待核对':item.unit.toUpperCase()));
+      btn.type='button';btn.onclick=()=>perform('正在核对附件…',()=>begin(null,'',item.name));
+    }
+    if(plan.reference){
+      const btn=add(box,'button','另查 NCBI 重算 counts · '+plan.reference);
+      btn.type='button';btn.onclick=()=>perform('正在核对重算文件…',()=>begin(null,'','@NCBI'));
+    }
+  }
+  for(const code of plan.species_choices) {
+    const button=add(box,'button',code==='human'?'仅分析人参考矩阵':'仅分析小鼠参考矩阵');
+    button.type='button';
+    button.onclick=()=>perform('正在逐列核对物种和样本…',()=>begin(null,code));
+  }
+  if(plan.children.length) add(box,'p','选择子研究只会填写编号。点击下方“核对样本”后可查看本机版的支持情况。');
+  for(const id of plan.children) {
+    const study=(plan.substudies||[]).find(s=>s.accession===id);
+    const button=add(box,'button',[id,study?.samples?study.samples+' 条记录':'',...(study?.types||[])].filter(Boolean).join(' · '));
+    button.type='button';
+    button.onclick=()=>{ $('geo').value=id; $('geoSource').value='auto';updateLink();box.hidden=true; $('geo').focus() };
+  }
+  box.hidden=false;
+  box.focus();
+}
+async function begin(example,organism='',attachment='') {
+  $('geoDecision').hidden=true;
+  request = {unit:'auto',offline:true,accept_provisional:false,edits:{}};
+  preview = null;
+  if(example) {
+    request.example = example.id;
+    origin = '示例 · '+example.title+' · '+example.note;
+    if(!example.has_preview) return compute();
+  } else {
+    request.unit = $('unit').value;
+    request.columns = $('columns').value.split(',').map(s=>s.trim()).filter(Boolean).join(',');
+    if(geoMode) {
+      const geo = readId($('geo').value);updateLink();
+      if(!/^GSE[1-9][0-9]{0,8}$/.test(geo)) throw Error('请输入有效的 GEO 系列编号，以 GSE 开头，后接数字。');
+      request.geo = geo;
+      if(organism) request.organism=organism;
+      request.method=$('geoSource').value;
+      request.attachment=attachment;
+      request.offline=request.method==='builtin';
+      origin = geo + ' · 公开数据' + (organism==='human'?' · 人参考':organism==='mouse'?' · 小鼠参考':'');
+    } else {
+      const names = ['matrix','metadata','genotypes'].filter(k => $(k).files.length);
+      if(!names.includes('matrix') && !names.includes('genotypes')) throw Error('请选择表达矩阵或遗传观测表。');
+      if(names.includes('metadata') && !names.includes('matrix')) throw Error('样本表须配合表达矩阵。单独分析遗传观测时，请清空样本表。');
+      request.files = {};
+      origin = '本地文件 · '+names.map(k=>$(k).files[0].name).join('、');
+      for(const key of names) {
+        const f = $(key).files[0];
+        if(f.size>25*1024**2 || !f.size) throw Error(f.name+' 为空或超过 25 MiB。');
+        request.files[key] = await encode(f);
+      }
+      if(!request.files.matrix) {
+        request.unit = 'auto';
+        request.columns = '';
+        return compute();
+      }
+    }
+  }
+  preview = await post('/preview',request);
+  if(preview.manual){preview=null;return}
+  if(preview.qc?.geo_acquisition)origin=request.geo+' · GEO 联网 · '+preview.qc.geo_acquisition.matrix.original_name;
+  if(preview.decision) { showDecision(preview.decision); preview=null; return }
+  if(!Array.isArray(preview.records) || !preview.records.length) throw Error('没有找到样本列，请核对矩阵和列名。');
+  renderPreview();
+  page(1);
+}
+$('upload').onsubmit = e => {
+  e.preventDefault();
+  perform('正在读取输入并核对样本，请稍候…',()=>begin());
+};
+function gather() {
+  const edits = Object.create(null);
+  for(const {input,sample,key,initial} of fields) {
+    const changed = input.value !== initial;
+    input.classList.toggle('edited',changed);
+    if(changed) (edits[sample] ||= {})[key] = input.value.trim();
+  }
+  set('editCount','已修订 '+Object.keys(edits).length+' 个样本');
+  return edits;
+}
+function renderPreview() {
+  const {records,excluded=[],qc={},unit} = preview;
+  $('rows').replaceChildren();
+  $('metrics').replaceChildren();
+  $('accept').checked = false;
+  fields = [];
+  const metric = (s,warn) => { const tag = add($('metrics'),'span',s); if(warn) tag.className='warn' };
+  metric(records.length+' 个样本');
+  set('scaleNote',qc.scale_note||'');
+  $('scaleNote').hidden = !qc.scale_note;
+  if(qc.reference_species) metric(qc.reference_species==='human'?'人参考矩阵':'小鼠参考矩阵');
+  if(qc.genes!=null) metric(qc.genes+(qc.resolution==='transcript'?' 个转录本':' 个基因'));
+  metric('表达量 · '+({auto:'自动',unknown:'未知'}[unit]||String(unit||'未知').toUpperCase()));
+  for(const [status,label] of Object.entries(labels)) {
+    const n = records.filter(r=>r.status===status).length;
+    metric(label+' '+n,n && status!=='matched');
+  }
+  let count = 0;
+  for(const r of records) {
+    const tr = add($('rows'),'tr');
+    const th = add(tr,'th',r.sample);
+    th.scope='row';
+    if(r.cell_line) add(th,'small','登记 · '+r.cell_line);
+    if(r.accession) add(th,'small',r.accession);
+    if(r.status==='ambiguous' && r.provisional_group) {
+      count++;
+      add(th,'small','候选 · '+[r.provisional_group,r.provisional_condition,r.provisional_accession].filter(Boolean).join(' / ')).className='warning';
+    }
+    for(const [key,label] of Object.entries({status:'匹配状态',group:'分组',condition:'处理条件',batch:'批次',unit:'实验单位'})) {
+      const td=add(tr,'td');
+      const input=add(td,key==='status'?'select':'input');
+      if(key==='status') {
+        for(const [value,text] of Object.entries(labels)) add(input,'option',text).value=value;
+      } else { input.type='text'; input.maxLength=180; input.placeholder='未提供' }
+      input.setAttribute('aria-label',r.sample+' '+label);
+      input.value = r[key] ?? '';
+      fields.push({input,sample:r.sample,key,initial:input.value});
+    }
+    const td = add(tr,'td');
+    if(r.reason || r.conflict) add(td,'p',r.reason || r.conflict);
+    const details=add(td,'details');
+    add(details,'summary',r.source||'查看记录');
+    add(details,'p',JSON.stringify(r,null,2));
+  }
+  $('candidate').hidden = !count;
+  set('acceptLabel','明确采纳 '+count+' 个歧义样本的候选映射，仅作情景分析');
+  $('excludedSection').hidden = !excluded.length;
+  set('excludedLabel','查看 '+excluded.length+' 条排除记录及原因');
+  set('excluded',JSON.stringify(excluded,null,2));
+  set('qc',JSON.stringify(qc,null,2));
+  gather();
+}
+$('rows').oninput = gather;
+$('restore').onclick = () => {
+  for(const {input,initial} of fields) input.value=initial;
+  $('accept').checked=false;
+  gather();
+};
+async function compute() {
+  set('progress','正在当前浏览器内计算，请保持此页打开…');
+  const scenario = !!preview && !$('candidate').hidden && $('accept').checked;
+  const result = await post('/run',{...request,edits:preview?gather():{},accept_provisional:scenario});
+  for(const key of ['summary','evidence','limit']) set(key,result[key]||'本次未提供该项信息，请查看详细报告。');
+  set('stage',(request.example?'示例 · ':'')+(scenario?'阶段 A · 候选分组情景':'阶段 A · 独立结果'));
+  set('runId','运行编号 '+result.id);
+  $('frame').src = $('report').href;
+  $('revise').hidden = !preview;
+  page(2);
+}
+$('run').onclick = () => perform('正在汇总样本修订…',compute);
+const examples=[
+  ['GSE60450','乳腺细胞与生理阶段','12 个样本，两个细胞群与三个阶段。细胞群与泳道重合。'],
+  ['GSE52778','气道细胞与药物处理','NCBI 重算 counts，4 种来源与 4 种处理，每格 1 条。'],
+  ['GSE157994','饮食与肿瘤细胞','14 个样本，比较对照饮食与高脂饮食的表达结构。'],
+  ['GSE172162','双因素设计','16 个样本，检查运动与抗体处理的四组差异。'],
+  ['GSE207032','转录本定量','4 个样本，只采用 Salmon TPM，排除差异统计表。'],
+  ['mouse-dna','小鼠遗传背景','36 份小鼠基因型，比较共同位点一致性。']
+];
+for(const [id,name,note] of examples){
+  const button=add($('exampleList'),'button');
+  button.type='button';button.className='example';
+  const title=(id==='mouse-dna'?'DNA':id)+' · '+name;
+  add(add(button,'span',title),'small',note);
+  button.onclick=()=>perform('正在加载示例…',()=>begin({id,title,note,has_preview:id!=='mouse-dna'}));
+}
+$('examples').hidden=false;
+for(const name of ['GSE60450','GSE52778','GSE157994','GSE172162','GSE207032','GSE144366','GSE161908','GSE200855','GSE195710','GSE267071','GSE325667','GSE145137','GSE262237','GSE200910']){
+  const b=add($('library'),'button',name);b.type='button';
+  b.onclick=()=>{$('geo').value=name;$('geoSource').value='auto';$('geo').oninput();$('geo').focus()};
+}
+mode(true);
+</script>
+</body>
+</html>
