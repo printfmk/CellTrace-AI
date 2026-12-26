@@ -2,7 +2,7 @@
 
 **在本机核对 GEO 样本、检查表达结构、追溯文献证据。** 适用于 Windows 10 / 11 x64，界面为中文。
 
-[**下载 Windows 免安装版 v2.1.2**](https://github.com/printfmk/CellTrace-AI/releases/download/v2.1.2/CellTrace_AI_Win64_v2.1.2.zip) · [最新发行版](https://github.com/printfmk/CellTrace-AI/releases/latest) · [校验值](https://github.com/printfmk/CellTrace-AI/releases/download/v2.1.2/SHA256SUMS.txt) · [更新记录](CHANGELOG.md)
+[**下载 Windows 免安装版 v2.1.2**](https://github.com/printfmk/CellTrace-AI/releases/download/v2.1.2/CellTrace_AI_Win64_v2.1.2.zip) · [最新发行版](https://github.com/printfmk/CellTrace-AI/releases/latest) · [校验值](https://github.com/printfmk/CellTrace-AI/releases/download/v2.1.2/SHA256SUMS.txt) · [更新日志 · v1.0 至 v2.1.2](CHANGELOG.md)
 
 ## 启动
 
